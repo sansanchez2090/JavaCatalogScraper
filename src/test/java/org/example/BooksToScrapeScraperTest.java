@@ -1,7 +1,11 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,5 +87,14 @@ class BooksToScrapeScraperTest {
         //Verificar
         assertTrue(libros.isEmpty());
 
+    }
+
+    @Test
+    void leerPaginaDesdeUnArchivo() throws IOException {
+        String html = Files.readString(Path.of("src/test/resources/catalogo.html"));
+
+        List<Libro> libros = scraper.extraer(html);
+
+        assertEquals(20, libros.size());
     }
 }
